@@ -104,7 +104,7 @@ function renderTable(t) {
   });
 }
 function renderSortBar() {
-  const t = TABLES.inc; if (!t) return;
+  const t = TABLES.elig; if (!t) return;
   const bar = $('#sortBar');
   bar.innerHTML = t.sorts.map((s, i) => `<span class="chip">${i + 1}. ${esc((t.col(s.k) || {}).label || s.k)} ${s.dir === 'asc' ? '▲' : '▼'}<button data-i="${i}" title="Remove">×</button></span>`).join('');
   bar.querySelectorAll('button').forEach(b => b.onclick = () => { t.sorts.splice(+b.dataset.i, 1); t.saveSort(); renderTable(t); renderSortBar(); });
@@ -113,25 +113,21 @@ function renderSortBar() {
   $('#modeSingle').classList.toggle('on', sortMode === 'single');
 }
 
-const badge = r => {
-  let s = r.verified ? `<span class="tag t-ok">Official</span>` : `<span class="tag t-unv">Aggregator</span>`;
-  if (r.yours) s += ` <span class="tag t-me">Yours</span>`;
-  return s;
-};
+const badge = r => r.verified ? `<span class="tag t-ok">Official</span>` : `<span class="tag t-unv">Aggregator</span>`;
 
 const COLS = [
-  { k: 'bank', label: 'Bank', w: 170, html: r => esc(r.bank) },
-  { k: 'account', label: 'Account', w: 190, html: r => esc(r.account) },
+  { k: 'bank', label: 'Bank', w: 170, html: r => { const n = (r.bank||'').split('(')[0].trim(); const b = r.yours ? '<span class="tag t-me">Yours</span> ' : ''; return `<span title="${esc(r.bank)}">${b}${esc(n)}</span>`; } },
+  { k: 'account', label: 'Account', w: 200, html: r => esc(r.account) },
   { k: 'apy', label: 'APY', w: 80, num: 1, get: r => r.apy, html: r => apy(r.apy) },
-  { k: 'cap', label: 'Balance limit', w: 130, num: 1, get: capSort, html: r => capTxt(r) },
+  { k: 'cap', label: 'Balance limit', w: 150, num: 1, get: capSort, html: r => capTxt(r) },
+  { k: 'verified', label: 'Status', w: 110, get: r => (r.verified ? 1 : 0), html: badge },
+  { k: 'source', label: 'Source', w: 130, html: r => link(r.source_url, r.source_name || 'Source') },
+  { k: 'promo', label: 'Promo / intro', w: 180, html: r => esc(r.promo || '—') },
   { k: 'min_open', label: 'Min to open', w: 110, num: 1, get: r => r.min_open ?? 0, html: r => r.min_open_label ? esc(r.min_open_label) : md(r.min_open) },
   { k: 'min_apy', label: 'Min for APY', w: 110, num: 1, get: r => r.min_apy ?? 0, html: r => r.min_apy_label ? esc(r.min_apy_label) : md(r.min_apy) },
   { k: 'monthly_fee', label: 'Monthly fee', w: 120, num: 1, get: r => typeof r.monthly_fee === 'number' ? r.monthly_fee : 999, html: r => fee(r.monthly_fee) },
   { k: 'insurance', label: 'FDIC/NCUA', w: 150, html: r => esc(r.insurance || '') },
-  { k: 'promo', label: 'Promo / intro', w: 180, html: r => esc(r.promo || '—') },
   { k: 'verified_date', label: 'Rate verified', w: 120, html: r => esc(r.verified_date || '') },
-  { k: 'source', label: 'Source', w: 110, html: r => link(r.source_url, r.source_name || 'Source') },
-  { k: 'verified', label: 'Status', w: 130, get: r => (r.yours ? 2 : 0) + (r.verified ? 1 : 0), html: badge },
   { k: 'notes', label: 'Notes', w: 260, cls: 'notes', html: r => esc(r.notes || '') },
   { k: 'reason', label: 'Why excluded', w: 240, cls: 'notes', html: r => esc(r.reason || '') }
 ];
@@ -149,104 +145,60 @@ const USED_COLS = [
 function applyFilter() {
   const q = ($('#q').value || '').trim().toLowerCase();
   const match = r => !q || [r.bank, r.account, r.notes, r.promo, r.reason, r.insurance, r.name].join(' ').toLowerCase().includes(q);
-  TABLES.inc.rows = (DATA.included || []).filter(match);
-  TABLES.exc.rows = (DATA.excluded || []).filter(match);
-  renderTable(TABLES.inc); renderTable(TABLES.exc); renderSortBar();
-}
-
-async function decrypt(pw) {
-  const e = await (await fetch('data.enc.json', { cache: 'no-store' })).json();
-  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.salt), iterations: e.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, key, b64(e.ct))));
+  TABLES.elig.rows = (DATA.included || []).filter(match);
+  TABLES.excl.rows = (DATA.excluded || []).filter(match);
+  renderTable(TABLES.elig); renderTable(TABLES.excl); renderSortBar();
 }
 
 function earn(bal, rate) { return (bal || 0) * (rate || 0) / 100; }
 
-function renderHero() {
-  const inc = DATA.included || [];
-  const official = inc.filter(r => r.verified);
-  const pibank = 4.4;
-  const beats = inc.filter(r => r.apy > pibank);
-  const best = DATA.best_eligible_apy;
-  const top = DATA.top_apy, topName = DATA.top_name || '';
-  $('#hero').innerHTML = `
-    <div class="card"><div class="l">Top on this list</div><div class="v">${apy(DATA.top_apy || 6)}</div><div class="s">${esc(DATA.top_name || 'X Money · 6.00% on first $150,000')}</div></div>
-    <div class="card"><div class="l">Best no-cap official</div><div class="v">${apy(best)}</div><div class="s">${esc(DATA.best_eligible_name || '')}</div></div>
-    <div class="card"><div class="l">Beat Pibank 4.40%</div><div class="v">${beats.length}</div><div class="s">${beats.filter(r=>!/^Pibank/.test(r.bank)).slice(0,3).map(r => r.bank.split('(')[0].trim() + ' ' + apy(r.apy)).join(' · ') || 'None today'}</div></div>
-    <div class="card"><div class="l">Shown at 4.00%+</div><div class="v">${inc.length}</div><div class="s">${official.length} official · ${(DATA.excluded||[]).length} excluded</div></div>`;
-}
-
 function renderMine() {
-  if (!MINE) return;
-  const rows = MINE.accounts || [];
+  const mine = (DATA && DATA.mine) || {};
+  const rows = mine.accounts || [];
+  const prior = mine.prior || [];
   const totBal = rows.reduce((s, r) => s + (r.balance || 0), 0);
-  const totAnn = rows.reduce((s, r) => s + earn(r.balance, r.apy), 0);
-  let h = `<div class="scroll"><table data-nosort><thead><tr>
-    <th>Account</th><th>Balance</th><th>Tracker APY</th><th>Annual $ at tracker APY</th><th>Notes</th>
-  </tr></thead><tbody>`;
+  const totAnn = rows.reduce((s, r) => s + (r.noint ? 0 : earn(r.balance, r.apy)), 0);
+  let h = `<h2>My Banks</h2><p class="muted" style="margin:0 0 8px">From your Savings Tracker</p>`;
   rows.forEach(r => {
-    h += `<tr>
-      <td>${esc(r.name)}</td>
-      <td class="num">${r.balance == null ? '—' : money2(r.balance)}</td>
-      <td class="num">${apy(r.apy)}</td>
-      <td class="num">${r.noint ? '—' : money2(earn(r.balance, r.apy))}</td>
-      <td class="notes">${esc(r.notes || '')}</td>
-    </tr>`;
+    const sub = r.noint ? 'Insurance cash value' : `${apy(r.apy)} · ${money2(earn(r.balance, r.apy))}/yr`;
+    h += `<div class="row"><div><div class="nm">${esc(r.name)}</div><div class="muted">${sub}</div></div><div class="num">${r.balance == null ? '—' : money2(r.balance)}</div></div>`;
   });
-  h += `<tr class="ft"><td>Total</td><td class="num">${money2(totBal)}</td><td></td><td class="num">${money2(totAnn)}</td><td></td></tr></tbody></table></div>`;
-  if (MINE.planning) h += `<p class="muted" style="margin-top:8px">${esc(MINE.planning)}</p>`;
-  $('#minebody').innerHTML = h;
-  $('#gate').classList.add('hidden');
-  $('#app').classList.remove('hidden');
-  if (TABLES.used) { TABLES.used.rows = DATA.used_banks || []; renderTable(TABLES.used); }
-}
-
-async function unlock(ev) {
-  if (ev) ev.preventDefault();
-  $('#gerr').textContent = '';
-  try {
-    MINE = await decrypt($('#pw').value);
-    sessionStorage.srtpw = $('#pw').value;
-    $('#gate').classList.add('hidden');
-    $('#app').classList.remove('hidden');
-    renderHero();
-    applyFilter();
-    renderMine();
-  } catch (e) {
-    $('#gerr').textContent = 'Wrong password';
+  h += `<div class="row tot"><div><div class="nm">Total</div><div class="muted">${money2(totAnn)} / yr at tracker APYs</div></div><div class="num"><b>${money2(totBal)}</b></div></div>`;
+  if (prior.length) {
+    h += `<div class="prior"><h3>Prior-year banks</h3>`;
+    prior.forEach(r => {
+      h += `<div class="row"><div><div class="nm">${esc(r.name)}</div><div class="muted">${esc(r.years || r.status || 'Prior years')}</div></div><div class="muted">${esc(r.status || '')}</div></div>`;
+    });
+    h += `</div>`;
   }
+  $('#mine').innerHTML = h;
 }
 
 function resetLayout() {
-  ['tbl.inc','tbl.exc','tbl.used','sort.inc','sort.exc','sort.used','sortMode'].forEach(k => localStorage.removeItem('srt.' + k));
+  ['tbl.elig','tbl.excl','tbl.inc','tbl.exc','tbl.used','sort.elig','sort.excl','sort.inc','sort.exc','sort.used','sortMode'].forEach(k => localStorage.removeItem('srt.' + k));
   try { localStorage.removeItem('boxdrag:' + location.pathname); } catch (e) {}
   location.reload();
 }
 
 async function init() {
   DATA = await (await fetch('rates.json', { cache: 'no-store' })).json();
-  $('#asof').textContent = `${DATA.asof_label}. No direct deposit · 4.00% APY or higher · No cap, or a cap of $25,000+.`;
+  MINE = DATA.mine || null;
+  $('#asof').textContent = `${DATA.asof_label} · 4.00%+ · no direct deposit`;
+  const beats = (DATA.included || []).filter(r => r.apy > 4.4);
+  $('#topmeta').textContent = `Best no-cap official ${apy(DATA.best_eligible_apy)} · X Money 6.00% / $150,000 cap`;
   const inc = DATA.included || [], exc = DATA.excluded || [];
   const v = inc.filter(r => r.verified).length;
-  $('#incsum').textContent = `${inc.length} accounts at 4.00%+ with no direct-deposit rule (${v} official, ${inc.length - v} aggregator). Sort by APY or Balance limit. None = no cap.`;
+  $('#incsum').textContent = `${inc.length} eligible · ${beats.length} beat Pibank 4.40% · ${v} official, ${inc.length - v} aggregator · Balance limit is sortable. None = no cap.`;
   $('#excsum').textContent = `${exc.length} offers at 4.00%+ left out for a direct-deposit or activity rule, a short promo, a cap under $25,000, or a membership fee.`;
-  renderHero();
-  makeTable('inc', $('#inc'), INC_COLS, [{ k: 'apy', dir: 'desc' }, { k: 'cap', dir: 'desc' }]);
-  makeTable('exc', $('#exc'), EXC_COLS, [{ k: 'apy', dir: 'desc' }]);
-  makeTable('used', $('#used'), USED_COLS, [{ k: 'status', dir: 'asc' }, { k: 'apy', dir: 'desc' }]);
-  TABLES.used.rows = DATA.used_banks || [];
-  renderTable(TABLES.used);
+  renderMine();
+  makeTable('elig', $('#inc'), INC_COLS, [{ k: 'apy', dir: 'desc' }, { k: 'cap', dir: 'desc' }]);
+  makeTable('excl', $('#exc'), EXC_COLS, [{ k: 'apy', dir: 'desc' }]);
   $('#q').addEventListener('input', applyFilter);
   $('#clearSorts').onclick = () => { Object.values(TABLES).forEach(t => { t.sorts = []; t.saveSort(); renderTable(t); }); renderSortBar(); };
   $('#modeMulti').onclick = () => { sortMode = 'multi'; LS.set('sortMode', sortMode); renderSortBar(); };
   $('#modeSingle').onclick = () => { sortMode = 'single'; LS.set('sortMode', sortMode); renderSortBar(); };
   $('#resetLayout').onclick = resetLayout;
-  $('#unlock').onclick = unlock;
-  $('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(e); });
   applyFilter();
-  if (sessionStorage.srtpw) { $('#pw').value = sessionStorage.srtpw; unlock(); }
 }
 init();
 })();

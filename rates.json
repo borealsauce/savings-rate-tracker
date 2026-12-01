@@ -841,167 +841,270 @@
       "k": "pibank",
       "status": "Current",
       "apy": 4.4,
+      "balance": 500000.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "X Money",
       "k": "xmoney",
       "status": "Current",
       "apy": 6.0,
+      "balance": 1200000.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Schwab (net equity)",
       "k": "schwab",
       "status": "Current",
       "apy": 4.09,
+      "balance": 510625.05,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Net equity (stocks + cash \u2212 short puts). APY is implied from projected Schwab dividend income, same as the Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Net equity (stocks + cash \u2212 short puts). APY is implied from projected Schwab dividend income, same as the Savings Tracker."
     },
     {
       "name": "Wells Fargo",
       "k": "wellsfargo",
       "status": "Current",
       "apy": 0.0,
+      "balance": 36723.99,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Vio",
       "k": "vio",
       "status": "Current",
       "apy": 0.0,
+      "balance": 1500.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Coinbase USDC",
       "k": "coinbase",
       "status": "Current",
       "apy": 0.0,
+      "balance": 0.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "OpenBank",
       "k": "openbank",
       "status": "Current",
       "apy": 0.0,
+      "balance": 40.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Marcus",
       "k": "marcus",
       "status": "Current",
       "apy": 0.0,
+      "balance": 1.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Etrade 1153",
       "k": "etrade",
       "status": "Current",
       "apy": 0.0,
+      "balance": 1.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Wealthfront",
       "k": "wealthfront",
       "status": "Current",
       "apy": 0.0,
+      "balance": 1.0,
       "years": "Savings Tracker (current)",
       "noint": false,
-      "notes": "Published rate and balance from your Savings Tracker.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Published rate and balance from your Savings Tracker."
     },
     {
       "name": "Northwestern Mutual whole life (cash value)",
       "k": "nwm",
       "status": "Current",
       "apy": 0.0,
+      "balance": 250000.0,
       "years": "Savings Tracker (current)",
       "noint": true,
-      "notes": "Insurance cash value on the Savings Tracker; excluded from savings-interest projections.",
-      "balance": null,
-      "has_balance": true
+      "notes": "Insurance cash value on the Savings Tracker; excluded from savings-interest projections."
     },
     {
       "name": "Ally",
       "k": "ally",
       "status": "Prior years",
       "apy": null,
+      "balance": null,
       "years": "2023\u20132025 tax return",
       "noint": false,
-      "notes": "Interest reported on your Savings Tracker tax-return sheet. Current market HYSA is under 4.00%, so it is hidden from the comparison tables.",
-      "balance": null,
-      "has_balance": false
+      "notes": "Interest reported on your Savings Tracker tax-return sheet. Current market HYSA is under 4.00%, so it is hidden from the comparison tables."
     },
     {
       "name": "CIT Bank",
       "k": "citbank",
       "status": "Prior years",
       "apy": null,
+      "balance": null,
       "years": "2023\u20132024 tax return (large interest)",
       "noint": false,
-      "notes": "Interest reported on your Savings Tracker tax-return sheet for 2023\u20132024.",
-      "balance": null,
-      "has_balance": false
+      "notes": "Interest reported on your Savings Tracker tax-return sheet for 2023\u20132024."
     },
     {
       "name": "TD Ameritrade",
       "k": "tdameritrade",
       "status": "Prior years",
       "apy": null,
+      "balance": null,
       "years": "2020, 2023 tax return",
       "noint": false,
-      "notes": "On the tax-return sheet; now part of the Schwab / E*TRADE family.",
-      "balance": null,
-      "has_balance": false
+      "notes": "On the tax-return sheet; now part of the Schwab / E*TRADE family."
     },
     {
       "name": "U.S. Bank",
       "k": "u.s.bank",
       "status": "Prior years",
       "apy": null,
+      "balance": null,
       "years": "2020 tax return",
       "noint": false,
-      "notes": "On the 2020 tax-return sheet only.",
-      "balance": null,
-      "has_balance": false
+      "notes": "On the 2020 tax-return sheet only."
     }
   ],
+  "mine": {
+    "accounts": [
+      {
+        "name": "Pibank",
+        "k": "pibank",
+        "balance": 500000.0,
+        "apy": 4.4,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "X Money",
+        "k": "xmoney",
+        "balance": 1200000.0,
+        "apy": 6.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Schwab (net equity)",
+        "k": "schwab",
+        "balance": 510625.05,
+        "apy": 4.09,
+        "noint": false,
+        "notes": "Net equity (stocks + cash \u2212 short puts). APY is implied from projected Schwab dividend income, same as the Savings Tracker."
+      },
+      {
+        "name": "Wells Fargo",
+        "k": "wellsfargo",
+        "balance": 36723.99,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Vio",
+        "k": "vio",
+        "balance": 1500.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Coinbase USDC",
+        "k": "coinbase",
+        "balance": 0.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "OpenBank",
+        "k": "openbank",
+        "balance": 40.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Marcus",
+        "k": "marcus",
+        "balance": 1.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Etrade 1153",
+        "k": "etrade",
+        "balance": 1.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Wealthfront",
+        "k": "wealthfront",
+        "balance": 1.0,
+        "apy": 0.0,
+        "noint": false,
+        "notes": "Published rate and balance from your Savings Tracker."
+      },
+      {
+        "name": "Northwestern Mutual whole life (cash value)",
+        "k": "nwm",
+        "balance": 250000.0,
+        "apy": 0.0,
+        "noint": true,
+        "notes": "Insurance cash value on the Savings Tracker; excluded from savings-interest projections."
+      }
+    ],
+    "prior": [
+      {
+        "name": "Ally",
+        "status": "Prior years",
+        "years": "2023\u20132025 tax return",
+        "notes": "Interest reported on your Savings Tracker tax-return sheet. Current market HYSA is under 4.00%, so it is hidden from the comparison tables."
+      },
+      {
+        "name": "CIT Bank",
+        "status": "Prior years",
+        "years": "2023\u20132024 tax return (large interest)",
+        "notes": "Interest reported on your Savings Tracker tax-return sheet for 2023\u20132024."
+      },
+      {
+        "name": "TD Ameritrade",
+        "status": "Prior years",
+        "years": "2020, 2023 tax return",
+        "notes": "On the tax-return sheet; now part of the Schwab / E*TRADE family."
+      },
+      {
+        "name": "U.S. Bank",
+        "status": "Prior years",
+        "years": "2020 tax return",
+        "notes": "On the 2020 tax-return sheet only."
+      }
+    ]
+  },
   "min_apy": 4.0,
   "min_cap_shown": 25000,
   "counts": {

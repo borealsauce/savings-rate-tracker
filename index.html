@@ -10,48 +10,43 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="gate"><form onsubmit="return false">
-  <h1>Savings Rate Tracker</h1>
-  <p class="muted">Enter password</p>
-  <input id="pw" type="password" autofocus autocomplete="current-password">
-  <button class="goldbtn" type="button" id="unlock">Open</button>
-  <div id="gerr" class="neg"></div>
-</form></div>
-
-<div id="app" class="hidden">
+<div id="app">
   <div class="top">
     <div class="topinner">
       <div>
         <h1>Savings Rate Tracker</h1>
         <div class="muted" id="asof"></div>
       </div>
-      <button class="ghost" id="resetLayout" type="button">Reset layout</button>
+      <div class="topright">
+        <div class="muted" id="topmeta"></div>
+        <button class="ghost" id="resetLayout" type="button">Reset layout</button>
+      </div>
     </div>
   </div>
-  <div class="wrap" data-boxdrag>
-    <div class="cards" id="hero"></div>
-    <h2>My Accounts</h2>
-    <p class="muted">Copied from your Savings Tracker.</p>
-    <div id="minebody"></div>
-    <h2>Banks You've Used</h2>
-    <p class="muted" id="usedsum">Current Savings Tracker accounts and banks from prior-year interest on that tracker.</p>
-    <div class="scroll"><table id="used" data-nosort></table></div>
-    <h2>Eligible rates · 4.00%+</h2>
-    <p class="muted" id="incsum"></p>
-    <div class="toolbar">
-      <input type="search" id="q" placeholder="Filter bank, account, or notes">
-      <span class="seg">
-        <button class="ghost on" id="modeMulti" type="button">Multi-sort</button>
-        <button class="ghost" id="modeSingle" type="button">Single sort</button>
-      </span>
-      <button class="ghost" id="clearSorts" type="button">Clear sorts</button>
-      <span class="muted" id="sortMode"></span>
+  <div class="wrap">
+    <div class="split" data-boxdrag>
+      <aside class="side" id="mine"></aside>
+      <section id="market">
+        <h2>Market rates · 4.00%+</h2>
+        <p class="muted" id="incsum"></p>
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Filter bank, account, or notes">
+          <span class="seg">
+            <button class="ghost on" id="modeMulti" type="button">Multi-sort</button>
+            <button class="ghost" id="modeSingle" type="button">Single sort</button>
+          </span>
+          <button class="ghost" id="clearSorts" type="button">Clear sorts</button>
+          <span class="muted" id="sortMode"></span>
+        </div>
+        <div class="sortbar" id="sortBar"></div>
+        <div class="scroll"><table id="inc" data-nosort></table></div>
+      </section>
     </div>
-    <div class="sortbar" id="sortBar"></div>
-    <div class="scroll"><table id="inc" data-nosort></table></div>
-    <h2>Excluded · 4.00%+</h2>
-    <p class="muted" id="excsum"></p>
-    <div class="scroll"><table id="exc" data-nosort></table></div>
+    <section id="excluded" data-boxdrag>
+      <h2>Excluded · 4.00%+</h2>
+      <p class="muted" id="excsum"></p>
+      <div class="scroll"><table id="exc" data-nosort></table></div>
+    </section>
   </div>
   <p class="foot">Rates are variable. Confirm terms on the bank’s own page before opening an account. Official = read from the institution’s website. Aggregator = third-party listing, recheck before relying on it. Accounts under 4.00% APY are not shown in the comparison tables. Balance limit is sortable; “None” means no cap. X Money’s 6.00% APY and $150,000 cap are checked weekly. This page does not open accounts or contact banks.</p>
 </div>

@@ -120,7 +120,6 @@ const COLS = [
   { k: 'account', label: 'Account', w: 200, html: r => esc(r.account) },
   { k: 'apy', label: 'APY', w: 80, num: 1, get: r => r.apy, html: r => apy(r.apy) },
   { k: 'cap', label: 'Balance limit', w: 150, num: 1, get: capSort, html: r => capTxt(r) },
-  { k: 'verified', label: 'Status', w: 110, get: r => (r.verified ? 1 : 0), html: badge },
   { k: 'source', label: 'Source', w: 130, html: r => link(r.source_url, r.source_name || 'Source') },
   { k: 'promo', label: 'Promo / intro', w: 180, html: r => esc(r.promo || '—') },
   { k: 'min_open', label: 'Min to open', w: 110, num: 1, get: r => r.min_open ?? 0, html: r => r.min_open_label ? esc(r.min_open_label) : md(r.min_open) },

@@ -655,6 +655,24 @@
   ],
   "excluded": [
     {
+      "bank": "Axos Bank",
+      "account": "Axos ONE Savings",
+      "apy": 5.0,
+      "cap": 49999.99,
+      "min_open": 0,
+      "min_apy": 0,
+      "monthly_fee": 0,
+      "insurance": "FDIC (Axos Bank)",
+      "promo": "New customers: 5.00% on the first $49,999.99 for up to 6 statement cycles; open by Feb 1, 2027. Then 4.21% (capped at $249,999.99).",
+      "verified": true,
+      "verified_date": "Dec 1, 2026",
+      "source_url": "https://www.axosbank.com/personal/bank/axos-one",
+      "source_name": "Axos Bank",
+      "reason": "Not no-DD: requires a linked Axos ONE Checking account plus either $1,500/mo qualifying direct deposits and a $1,500 average checking balance, or $5,000/mo qualifying deposits and a $5,000 average checking balance. The 5.00% rate is a short promo on the first $49,999.99 only.",
+      "notes": "Official, confirmed Dec 1, 2026. This is the 5.00% / ~$50,000 account. New Axos ONE bundle customers (open by Feb 1, 2027) can earn 5.00% APY on the first $49,999.99 for up to 6 statement cycles (5 if opened on or after the 25th), only in months the checking qualifications are met and savings ADB is under $250,000. After the promo, the qualified rate is 4.21% on the first $249,999.99 and 3.50% above. Without the qualifier, savings earn up to 1.00% APY. Left out of the main 4.00%+ table because of the direct-deposit / monthly-deposit and linked-checking rules.",
+      "yours": false
+    },
+    {
       "bank": "Rhinebeck Bank",
       "account": "High Interest Checking",
       "apy": 5.0,
@@ -796,24 +814,6 @@
       "reason": "AARP membership required.",
       "notes": "Aggregator. Barclays also advertises a separate Tiered Savings at up to 3.65% APY, which may itself be tiered/capped.",
       "cap": null,
-      "yours": false
-    },
-    {
-      "bank": "Axos Bank",
-      "account": "Axos ONE Savings",
-      "apy": 4.21,
-      "min_open": 0,
-      "min_apy": 0,
-      "monthly_fee": 0,
-      "insurance": "FDIC (Axos Bank)",
-      "promo": "New customers: 5.00% on first $49,999.99 for up to 6 statement cycles; open by Feb 1, 2027",
-      "verified": true,
-      "verified_date": "Nov 29, 2026",
-      "source_url": "https://www.axosbank.com/personal/bank/axos-one",
-      "source_name": "Axos Bank",
-      "reason": "Direct deposit or monthly qualifying deposits required, and the top rate is capped.",
-      "notes": "Official. Boosted 4.21% needs Option 1 ($1,500/mo qualifying direct deposits + $1,500 average checking balance) or Option 2 ($5,000/mo qualifying deposits + $5,000 average checking balance) by the 25th. Even then, 4.21% applies only to the first $249,999.99; amounts above earn 3.50%. Without the qualifier, savings earn up to 1.00% APY. Not an unlimited rate.",
-      "cap": 249999.99,
       "yours": false
     },
     {

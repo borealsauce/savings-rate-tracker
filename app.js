@@ -126,7 +126,6 @@ const COLS = [
   { k: 'min_open', label: 'Min to open', w: 110, num: 1, get: r => r.min_open ?? 0, html: r => r.min_open_label ? esc(r.min_open_label) : md(r.min_open) },
   { k: 'min_apy', label: 'Min for APY', w: 110, num: 1, get: r => r.min_apy ?? 0, html: r => r.min_apy_label ? esc(r.min_apy_label) : md(r.min_apy) },
   { k: 'monthly_fee', label: 'Monthly fee', w: 120, num: 1, get: r => typeof r.monthly_fee === 'number' ? r.monthly_fee : 999, html: r => fee(r.monthly_fee) },
-  { k: 'insurance', label: 'FDIC/NCUA', w: 150, html: r => esc(r.insurance || '') },
   { k: 'verified_date', label: 'Rate verified', w: 120, html: r => esc(r.verified_date || '') },
   { k: 'notes', label: 'Notes', w: 260, cls: 'notes', html: r => esc(r.notes || '') },
   { k: 'reason', label: 'Why excluded', w: 240, cls: 'notes', html: r => esc(r.reason || '') }

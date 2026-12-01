@@ -4,63 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
 <title>Savings Rate Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div>
-    <h1>Savings Rate Tracker</h1>
-    <div class="sub" id="asof">High-yield savings and money market accounts with no direct-deposit requirement and no cap on the top APY.</div>
-  </div>
-  <div class="top-actions">
-    <button class="btn" id="resetLayout" title="Put every box and column back in its default spot">Reset layout</button>
-  </div>
-</header>
-<div class="wrap" data-boxdrag>
-  <section class="callout warn" id="xbox">
-    <h2>X Money rate cap — December 1, 2026</h2>
-    <p>X Money’s official Stored Value Account Rates page says that starting <strong>December 1, 2026</strong> (this Tuesday), accounts eligible for 6.00% APY will earn 6.00% only on the first <strong>$150,000</strong>. Anything above that earns <strong>4.00% APY</strong>. Rates are variable, effective as of October 12, 2026. New York residents earn no interest. Unlock My Accounts to see the dollar impact on your balances.</p>
-    <p><a href="https://money.x.com/en/i/interest-faq" target="_blank" rel="noopener">Official X Money rates page</a></p>
-  </section>
-  <section class="callout axos" id="axosbox">
-    <h2>Axos: not unlimited on ONE; Summit is the uncapped account</h2>
-    <p><strong>Axos ONE Savings is not unlimited.</strong> The boosted 4.21% APY needs either $1,500/month in qualifying direct deposits plus a $1,500 average daily checking balance, or $5,000/month in qualifying deposits plus a $5,000 average checking balance. Even then, 4.21% applies only to the first $249,999.99; balances above that earn 3.50%. New-customer 5.00% APY applies only to the first $49,999.99 for up to six statement cycles (open by February 1, 2027). Without the monthly qualifier, savings earn up to 1.00% APY.</p>
-    <p><strong>Axos Summit Savings is the uncapped option:</strong> 3.75% APY on every listed balance tier, no direct deposit, no minimum, no monthly fee. A new-customer code SUM26 boosts that to 4.01% for up to six months, but the offer ends December 1, 2026. A standalone “High Yield Savings” product is no longer listed on Axos’s savings pages. No current personal money market appeared there; the business money market is about 0.20% APY.</p>
-    <p><a href="https://www.axosbank.com/personal/bank/axos-one" target="_blank" rel="noopener">Axos ONE terms</a> · <a href="https://www.axosbank.com/personal/bank/savings-accounts/summit-savings" target="_blank" rel="noopener">Summit Savings</a></p>
-  </section>
-  <section class="mine" id="minebox">
-    <h2>My Accounts</h2>
-    <p class="hint">Your current savings rates compared with the best eligible market rate (no direct deposit, no APY cap). Balances stay behind the same password as your other trackers.</p>
-    <div id="gatebox">
-      <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-      <button class="btn on" id="unlock">Unlock balances</button>
-      <span id="gerr"></span>
+<div id="gate"><form onsubmit="return false">
+  <h1>Savings Rate Tracker</h1>
+  <p class="muted">Enter password</p>
+  <input id="pw" type="password" autofocus autocomplete="current-password">
+  <button class="goldbtn" type="button" id="unlock">Open</button>
+  <div id="gerr" class="neg"></div>
+</form></div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <div class="topinner">
+      <div>
+        <h1>Savings Rate Tracker</h1>
+        <div class="muted" id="asof"></div>
+      </div>
+      <button class="ghost" id="resetLayout" type="button">Reset layout</button>
     </div>
-    <div id="minebody" class="hidden"></div>
-  </section>
-  <section class="panel" id="incbox">
-    <h2>Eligible accounts — no direct deposit, no APY cap</h2>
-    <p class="hint" id="incsum"></p>
+  </div>
+  <div class="wrap" data-boxdrag>
+    <div class="cards" id="hero"></div>
+    <h2>My Accounts</h2>
+    <p class="muted">Copied from your Savings Tracker.</p>
+    <div id="minebody"></div>
+    <h2>Banks You've Used</h2>
+    <p class="muted" id="usedsum">Current Savings Tracker accounts and banks from prior-year interest on that tracker.</p>
+    <div class="scroll"><table id="used" data-nosort></table></div>
+    <h2>Eligible rates · 4.00%+</h2>
+    <p class="muted" id="incsum"></p>
     <div class="toolbar">
       <input type="search" id="q" placeholder="Filter bank, account, or notes">
       <span class="seg">
-        <button class="btn on" id="modeMulti" type="button">Multi-sort</button>
-        <button class="btn" id="modeSingle" type="button">Single sort</button>
+        <button class="ghost on" id="modeMulti" type="button">Multi-sort</button>
+        <button class="ghost" id="modeSingle" type="button">Single sort</button>
       </span>
-      <button class="btn ghost" id="clearSorts">Clear sorts</button>
-      <span class="hint" id="sortMode"></span>
+      <button class="ghost" id="clearSorts" type="button">Clear sorts</button>
+      <span class="muted" id="sortMode"></span>
     </div>
     <div class="sortbar" id="sortBar"></div>
-    <div class="tablewrap"><table id="inc" data-nosort></table></div>
-  </section>
-  <section class="panel" id="excbox">
-    <h2>Excluded — direct deposit, activity, cap, promo-only, or membership</h2>
-    <p class="hint" id="excsum"></p>
-    <div class="tablewrap"><table id="exc" data-nosort></table></div>
-  </section>
+    <div class="scroll"><table id="inc" data-nosort></table></div>
+    <h2>Excluded · 4.00%+</h2>
+    <p class="muted" id="excsum"></p>
+    <div class="scroll"><table id="exc" data-nosort></table></div>
+  </div>
+  <p class="foot">Rates are variable. Confirm terms on the bank’s own page before opening an account. Official = read from the institution’s website. Aggregator = third-party listing, recheck before relying on it. Accounts under 4.00% APY are not shown in the comparison tables. Balance limit is sortable; “None” means no cap. X Money’s 6.00% APY and $150,000 cap are checked weekly. This page does not open accounts or contact banks.</p>
 </div>
-<p class="foot">Rates are variable and can change at any time. Confirm terms on the bank’s own page before opening an account. “Official” means the rate was read from the institution’s website. “Aggregator” means a third-party listing (Bankrate, NerdWallet, Doctor of Credit, DepositQuest, BankingPicks, or Raisin) and should be rechecked. This page does not open accounts or contact banks. FDIC/NCUA coverage is generally $250,000 per depositor, per institution, per ownership category, unless a sweep network is noted.</p>
 <script src="app.js"></script>
 <!--SORTABLE-START--><script>
 /* Shared sortable tables (Grok Bot trackers). Click any header: asc/desc toggle with ▲/▼.

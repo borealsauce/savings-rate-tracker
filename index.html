@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>Savings Rate Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261201d">
+<link rel="stylesheet" href="styles.css?v=20261201e">
 </head>
 <body>
 <div id="app">
@@ -24,7 +24,7 @@
     </div>
   </div>
   <div class="wrap">
-    <section id="market">
+    <section id="market" data-nocollapse>
       <h2>Market rates · 4.00%+</h2>
       <p class="muted" id="incsum"></p>
       <div class="toolbar">
@@ -39,7 +39,7 @@
       <div class="sortbar" id="sortBar"></div>
       <div class="scroll"><table id="inc" data-nosort></table></div>
     </section>
-    <section id="excluded" data-boxdrag>
+    <section id="excluded" data-boxdrag data-nocollapse>
       <h2>Excluded · 4.00%+</h2>
       <p class="muted" id="excsum"></p>
       <div class="scroll"><table id="exc" data-nosort></table></div>
@@ -50,9 +50,15 @@
 <script>
 /* Hidden #mine stub: a cached older app.js still writes the removed My Banks sidebar
    and would abort before drawing the rate tables if #mine is missing. */
-(function(){if(!document.getElementById('mine')){var d=document.createElement('aside');d.id='mine';d.hidden=true;d.setAttribute('data-noboxdrag','');d.style.cssText='display:none!important;position:absolute;left:-9999px;width:0;height:0;overflow:hidden;pointer-events:none';document.body.appendChild(d);}})();
+(function(){
+  if(!document.getElementById('mine')){var d=document.createElement('aside');d.id='mine';d.hidden=true;d.setAttribute('data-noboxdrag','');d.style.cssText='display:none!important;position:absolute;left:-9999px;width:0;height:0;overflow:hidden;pointer-events:none';document.body.appendChild(d);}
+  try{var k='boxcollapse:'+location.pathname,c=JSON.parse(localStorage.getItem(k)||'{}'),ch=false;
+    Object.keys(c).forEach(function(x){if(/market rates|excluded|#market|#excluded|#mine|my banks/i.test(x)){delete c[x];ch=true;}});
+    if(ch) localStorage.setItem(k,JSON.stringify(c));
+  }catch(e){}
+})();
 </script>
-<script src="app.js?v=20261201d"></script>
+<script src="app.js?v=20261201e"></script>
 <!--SORTABLE-START--><script>
 /* Shared sortable tables (Grok Bot trackers). Click any header: asc/desc toggle with ▲/▼.
    Works on dynamically rendered tables via event delegation. Totals (tfoot, .total/.ft/.tot rows,

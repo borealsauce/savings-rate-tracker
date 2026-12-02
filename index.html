@@ -24,24 +24,21 @@
     </div>
   </div>
   <div class="wrap">
-    <div class="split" data-boxdrag>
-      <aside class="side" id="mine"></aside>
-      <section id="market">
-        <h2>Market rates · 4.00%+</h2>
-        <p class="muted" id="incsum"></p>
-        <div class="toolbar">
-          <input type="search" id="q" placeholder="Filter bank, account, or notes">
-          <span class="seg">
-            <button class="ghost on" id="modeMulti" type="button">Multi-sort</button>
-            <button class="ghost" id="modeSingle" type="button">Single sort</button>
-          </span>
-          <button class="ghost" id="clearSorts" type="button">Clear sorts</button>
-          <span class="muted" id="sortMode"></span>
-        </div>
-        <div class="sortbar" id="sortBar"></div>
-        <div class="scroll"><table id="inc" data-nosort></table></div>
-      </section>
-    </div>
+    <section id="market" data-boxdrag>
+      <h2>Market rates · 4.00%+</h2>
+      <p class="muted" id="incsum"></p>
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Filter bank, account, or notes">
+        <span class="seg">
+          <button class="ghost on" id="modeMulti" type="button">Multi-sort</button>
+          <button class="ghost" id="modeSingle" type="button">Single sort</button>
+        </span>
+        <button class="ghost" id="clearSorts" type="button">Clear sorts</button>
+        <span class="muted" id="sortMode"></span>
+      </div>
+      <div class="sortbar" id="sortBar"></div>
+      <div class="scroll"><table id="inc" data-nosort></table></div>
+    </section>
     <section id="excluded" data-boxdrag>
       <h2>Excluded · 4.00%+</h2>
       <p class="muted" id="excsum"></p>
@@ -49,35 +46,6 @@
     </section>
   </div>
   <p class="foot">Rates are variable. Confirm terms on the bank’s own page before opening an account. Official = read from the institution’s website. Aggregator = third-party listing, recheck before relying on it. Accounts under 4.00% APY are not shown in the comparison tables. Balance limit is sortable; “None” means no cap. X Money’s 6.00% APY and $150,000 cap are checked weekly. This page does not open accounts or contact banks.</p>
-</div>
-
-<div id="addModal" class="modal-bg" hidden>
-  <form class="modal" id="addForm" autocomplete="off">
-    <h2>Add bank</h2>
-    <label for="addName">Bank / Account name</label>
-    <input id="addName" required maxlength="80" placeholder="e.g. FourLeaf Simple Savings">
-    <label for="addBal">Balance $</label>
-    <input id="addBal" required inputmode="decimal" placeholder="0.00">
-    <label for="addApy">APY %</label>
-    <input id="addApy" required inputmode="decimal" placeholder="4.50">
-    <label for="addCap">APY cap $ (optional)</label>
-    <input id="addCap" inputmode="decimal" placeholder="None">
-    <div class="err" id="addErr"></div>
-    <div class="rowbtns">
-      <button type="button" class="ghost" id="addCancel">Cancel</button>
-      <button type="submit" class="goldbtn">Add bank</button>
-    </div>
-  </form>
-</div>
-<div id="confirmModal" class="modal-bg" hidden>
-  <div class="modal">
-    <h2>Remove bank?</h2>
-    <p class="muted" id="confirmMsg"></p>
-    <div class="rowbtns">
-      <button type="button" class="ghost" id="confirmNo">Cancel</button>
-      <button type="button" class="goldbtn" id="confirmYes" style="background:var(--red);color:#fff">Remove</button>
-    </div>
-  </div>
 </div>
 <script src="app.js"></script>
 <!--SORTABLE-START--><script>

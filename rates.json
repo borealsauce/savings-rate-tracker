@@ -109,23 +109,6 @@
       "yours": true
     },
     {
-      "bank": "Vio Bank (MidFirst Bank)",
-      "account": "Online Savings",
-      "apy": 4.4,
-      "min_open": 100,
-      "min_apy": 0,
-      "monthly_fee": 0,
-      "insurance": "FDIC (MidFirst Bank)",
-      "promo": "DepositQuest says a promotional rate for new accounts opened 11/17/2026\u20131/31/2027",
-      "verified": false,
-      "verified_date": "Bankrate, Nov 24, 2026",
-      "source_url": "https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/",
-      "source_name": "Bankrate",
-      "notes": "UNVERIFIED on Vio's site (page did not return usable content). Bankrate listed 4.40% with a $100 minimum to open and no monthly fee on 11/24/2026. Confirm whether 4.40% is ongoing or a new-account promo, and the rate after any promo ends.",
-      "cap": null,
-      "yours": true
-    },
-    {
       "bank": "Elevault (Southern Bancorp)",
       "account": "Vault / High Yield Savings",
       "apy": 4.34,
@@ -449,6 +432,23 @@
       "yours": false
     },
     {
+      "bank": "Vio Bank (MidFirst Bank)",
+      "account": "Online Savings",
+      "apy": 4.06,
+      "min_open": 100,
+      "min_apy": 0,
+      "monthly_fee": 0,
+      "insurance": "FDIC (MidFirst Bank)",
+      "promo": "New accounts: 4.40% for 3 months (open 11/17/2026\u20131/31/2027), then 4.06%",
+      "verified": true,
+      "verified_date": "Dec 3, 2026",
+      "source_url": "https://www.viobank.com/online-savings",
+      "source_name": "Vio Bank",
+      "notes": "Official. Standard/existing Online Savings APY is 4.06% as of 11/26/2026. The 4.40% figure is a 3-month promotional rate for new Online Savings accounts opened 11/17/2026\u20131/31/2027 only; existing Online Savings accounts do not qualify. Vio's site blocks automated fetches; terms are from Vio Bank's published offer. You already hold this account.",
+      "cap": null,
+      "yours": true
+    },
+    {
       "bank": "316 Financial",
       "account": "Savings",
       "apy": 4.05,
@@ -723,6 +723,24 @@
       "source_name": "Wealthfront",
       "reason": "Higher than base APY requires activity (investing and/or monthly deposits) and/or a short promo, sometimes with a balance cap.",
       "notes": "Official. The no-activity base rate of 3.55% is in the eligible table.",
+      "cap": null,
+      "yours": true
+    },
+    {
+      "bank": "Vio Bank (MidFirst Bank)",
+      "account": "Online Savings (3-month new-account promo)",
+      "apy": 4.4,
+      "min_open": 100,
+      "min_apy": 0,
+      "monthly_fee": 0,
+      "insurance": "FDIC (MidFirst Bank)",
+      "promo": "4.40% guaranteed for 3 months on new accounts opened 11/17/2026\u20131/31/2027, then the standard rate",
+      "verified": true,
+      "verified_date": "Dec 3, 2026",
+      "source_url": "https://www.viobank.com/online-savings",
+      "source_name": "Vio Bank",
+      "reason": "The 4.40% figure is a 3-month promotional rate for new Online Savings accounts only; existing accounts earn the standard rate.",
+      "notes": "Official. Standard/existing rate is 4.06% APY as of 11/26/2026 and is in the eligible table.",
       "cap": null,
       "yours": true
     },
@@ -1109,9 +1127,9 @@
   "min_cap_shown": 25000,
   "counts": {
     "included": 38,
-    "included_official": 13,
-    "included_aggregator": 25,
-    "excluded": 10
+    "included_official": 14,
+    "included_aggregator": 24,
+    "excluded": 11
   },
   "dropped_under_4_names": [
     "Wells Fargo",
